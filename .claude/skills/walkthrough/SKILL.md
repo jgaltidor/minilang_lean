@@ -119,6 +119,14 @@ last. Without `THEOREM` it covers every proof in the file.
    `docs/stepping-through-proofs.md` has the details and an annotated
    picture of the Infoview; point to it rather than repeating it.
 
+   Then, at the first step, make sure they can see the goals before you
+   explain anything: move their cursor to the step (section 3) and wait
+   until they confirm that the Infoview is open and shows the goals you
+   quote. If it isn't, help them first (Ctrl+Shift+Enter, or
+   Cmd+Shift+Enter on a Mac, with the `.lean` file focused; Lean may still
+   be processing the file, shown by orange bars beside the code) rather
+   than going on.
+
 ## 3. Each step
 
 For each step, usually one tactic (group trivial ones, such as the "values
