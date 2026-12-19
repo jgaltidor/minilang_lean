@@ -15,7 +15,10 @@
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/root/.local/bin"
   },
-  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash",
+  "postCreateCommand": {
+    "claude": "curl -fsSL https://claude.ai/install.sh | bash",
+    "build": "lake build"
+  },
   "customizations": {
     "vscode": {
       "extensions": [

@@ -25,7 +25,7 @@ docker build -t minilang-lean .
 docker run --rm -v "$PWD":/workdir minilang-lean   # runs ./check.sh
 ```
 
-The image is a digest-pinned Ubuntu 24.04 plus elan (pinned release) and the toolchain in `lean-toolchain` (currently `v4.37.1`). It is multi-arch (native on Apple Silicon) and runs as root. No Mathlib or other dependencies: keep it that way so builds stay fast. In Lean 4.37, `if_pos`/`if_neg` are deprecated in favour of `ite_eq_left`/`ite_eq_right`. When bumping `lean-toolchain`, rebuild the image and fix any deprecations; the build should have no warnings except the starter's `sorry`.
+The image is a digest-pinned Ubuntu 24.04 plus elan (pinned release) and the toolchain in `lean-toolchain` (currently `v4.37.1`). It is multi-arch (native on Apple Silicon) and runs as root. It installs `tzdata` because the Lean language server's watchdog reads `/etc/localtime` at startup and exits without it. The devcontainer runs `lake build` in `postCreateCommand` (beside the Claude Code install, so either can fail alone), so files open with their imports already built. No Mathlib or other dependencies: keep it that way so builds stay fast. In Lean 4.37, `if_pos`/`if_neg` are deprecated in favour of `ite_eq_left`/`ite_eq_right`. When bumping `lean-toolchain`, rebuild the image and fix any deprecations; the build should have no warnings except the starter's `sorry`.
 
 The README's Quick start quotes `check.sh`'s success line ("25 theorems checked") and the error from deleting the `letV` case of `preservation` (`MiniLang/Preservation.lean:164:4` in the edited file). If a change alters them, regenerate them with the image (on a scratch copy for the broken proof) rather than editing by hand.
 

@@ -144,8 +144,11 @@ Run `git checkout MiniLang/Preservation.lean` to restore the file.
 extension, open the folder and choose **Reopen in Container**.
 The first time, this builds the image, which takes a few minutes.
 
-1. Press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> to run the
-   build task **Lean: check all proofs**. Errors appear in the Problems tab.
+1. When the container is first created, it builds every module (the terminal
+   shows `lake build` running), so files open quickly once that finishes.
+   To check all proofs, press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>
+   to run the build task **Lean: check all proofs**, which runs `check.sh`;
+   errors appear in the Problems tab.
 2. Open [`MiniLang/Preservation.lean`](MiniLang/Preservation.lean). The Lean
    extension checks the file as you type. Put the cursor on a line of a proof,
    and the **Lean Infoview** panel shows the hypotheses and the goal at that
@@ -166,7 +169,8 @@ GitHub Actions runs `check.sh` in that image on every push and pull request
 ([`.github/workflows/check.yml`](.github/workflows/check.yml)).
 The [`.devcontainer/`](.devcontainer) folder opens the same image in VS Code
 with the [Lean 4](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4)
-extension. It also installs Claude Code (the VS Code extension and the
+extension. The image installs `tzdata`, since the Lean language server
+fails to start without `/etc/localtime`. The devcontainer also installs Claude Code (the VS Code extension and the
 `claude` CLI), whose login and settings persist in a Docker volume, and the
 GitHub Actions extension for editing the CI workflow.
 
