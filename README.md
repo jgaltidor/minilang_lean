@@ -20,6 +20,23 @@ on paper.
 New to type theory? Read sections 1–6 of [the paper][paper_pdf] first.
 To check the proofs right away, jump to [Quick start](#quick-start).
 
+> [!TIP]
+> **Learn with Claude: `/walkthrough`.** If you use [Claude
+> Code](https://claude.com/claude-code), Claude can take you through any proof
+> here one step at a time: what each tactic does, the goals before and after
+> it, and why the step is there. In the devcontainer, it also moves your
+> editor's cursor to each step, so the Lean Infoview shows the same goals. To
+> start:
+>
+> 1. Clone this repository, open it in VS Code, and choose **Reopen in
+>    Container** (you need Docker and the
+>    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+>    extension).
+> 2. In VS Code's terminal, run `claude`.
+> 3. Type `/walkthrough preservation`, or just `/walkthrough` to choose.
+>
+> Details are in [step 4 of the Quick start](#walkthrough).
+
 Contents
 --------
 
@@ -162,7 +179,7 @@ The first time, this builds the image, which takes a few minutes.
    the Infoview, with pictures, and how to do this outside the devcontainer
    (VS Code, Emacs or Neovim).
 
-**4. Let Claude walk you through a proof (optional).** The repository
+<a id="walkthrough"></a>**4. Let Claude walk you through a proof (optional).** The repository
 includes a [Claude Code](https://claude.com/claude-code) skill,
 [`/walkthrough`](.claude/skills/walkthrough/SKILL.md), in which Claude guides
 you through a proof one step at a time: the tactic, the goals before and
