@@ -2,7 +2,7 @@
 name: walkthrough
 description: Guide a learner step by step through a MiniLang proof in this repository (preservation, progress, substitution, weakening, an example, ...), showing the real Lean goals before and after each tactic and explaining what the tactic did and why. Use when the user asks to be walked or guided through a proof, to have a proof, tactic or goal explained, or to learn Lean with this repository.
 argument-hint: "[theorem or file, e.g. preservation]"
-allowed-tools: Bash(tools/proof-states.sh:*), Bash(./tools/proof-states.sh:*), Bash(code -g:*), Bash(command -v code), Read, Grep, Glob
+allowed-tools: Bash(tools/proof-states.sh:*), Bash(./tools/proof-states.sh:*), Bash(code -g:*), Bash(command -v code), Bash(printenv CLAUDE_CODE_ENTRYPOINT), Read, Grep, Glob
 ---
 
 # Walk a learner through a MiniLang proof
@@ -84,7 +84,8 @@ last. Without `THEOREM` it covers every proof in the file.
    point to it.
 4. Set up the editor so they can see each state themselves (section 3 says
    how to use it at each step). Find out whether you can move their editor:
-   `command -v code` succeeds when you run in VS Code's terminal (in the
+   `command -v code` succeeds when you run in VS Code, in its terminal or in the
+   Claude Code panel (in the
    devcontainer, `code` is VS Code's remote CLI, and
    `code -g FILE:LINE:COLUMN` opens FILE in their window with the cursor
    there). Then open the file for them (`code -g FILE:LINE` at the
@@ -101,14 +102,19 @@ last. Without `THEOREM` it covers every proof in the file.
    * Its **pin** button keeps a state on screen while they move elsewhere,
      to compare two points; **All Messages** lists errors and `#eval`
      output.
-   * **Clickable locations.** Write every location as `FILE:LINE` (or
-     `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
-     nothing glued to it, such as `MiniLang/Preservation.lean:144`: VS Code's
-     terminal turns it into a link. Tell them once that
-     Ctrl+click (Cmd+click on a Mac) opens the file
-     there, which is how they get back to a step, or follow along if you
-     can't move their cursor. Tell them too that you'll move their cursor
-     as you go, and stop if they ask.
+   * **Clickable locations.** Run `printenv CLAUDE_CODE_ENTRYPOINT` once. If
+     it prints `claude-vscode`, you run in the Claude Code panel, where only
+     Markdown links are clickable: write every location as
+     `[FILE:LINE](FILE#LLINE)`, such as
+     `[MiniLang/Preservation.lean:144](MiniLang/Preservation.lean#L144)`.
+     Otherwise you run in a terminal: write it as plain `FILE:LINE`, with
+     nothing glued to it, such as `MiniLang/Preservation.lean:144`, which VS
+     Code's terminal turns into a link. Either way, FILE is relative to the
+     repository's root. Tell them once that clicking a location (Ctrl+click,
+     or Cmd+click on a Mac, in the terminal) opens the file there, which is
+     how they get back to a step, or follow along if you can't move their
+     cursor. Tell them too that you'll move their cursor as you go, and stop
+     if they ask.
 
    `docs/stepping-through-proofs.md` has the details and an annotated
    picture of the Infoview; point to it rather than repeating it.
@@ -152,7 +158,8 @@ broken-proof experiment (on a copy), or an exercise from the README.
 
 ## Things to keep straight
 
-* Your replies are shown in a terminal, which renders Markdown but not HTML.
+* Your replies are shown in a terminal or in the Claude Code panel, which
+  render Markdown but not HTML.
   Write keys as plain text (Ctrl+Shift+Enter, Cmd+click), never with `<kbd>`
   or any other HTML tag, and quote code with backticks.
 

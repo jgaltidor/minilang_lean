@@ -32,7 +32,8 @@ To check the proofs right away, jump to [Quick start](#quick-start).
 >    Container** (you need Docker and the
 >    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 >    extension).
-> 2. In VS Code's terminal, run `claude`.
+> 2. Open Claude: click the Claude button in VS Code (the Claude Code panel),
+>    or run `claude` in VS Code's terminal.
 > 3. Type `/walkthrough preservation`, or just `/walkthrough` to choose.
 >
 > Details are in [step 4 of the Quick start](#walkthrough).
@@ -187,23 +188,25 @@ after it, why the step is there, and which paper rule and Twelf clause it
 corresponds to. It's easiest in the devcontainer (step 3), which installs
 Claude Code and Lean:
 
-1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>), run
-   `claude`. The first time, it asks you to log in; the login is kept in a
-   Docker volume, so you won't be asked again when the container is rebuilt.
+1. Open Claude in the container: click the Claude button in VS Code, which
+   opens the Claude Code panel, or run `claude` in VS Code's terminal
+   (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>). The first time, it asks you to log in;
+   the login is kept in a Docker volume, so you won't be asked again when the
+   container is rebuilt.
 2. Type `/walkthrough` and Claude asks which proof you'd like and what you
    already know, or name a proof: `/walkthrough preservation`,
    `/walkthrough D2`. You can also just ask, say, "walk me through the proof
    of progress".
 3. Say "next" to go on, or ask about anything along the way. At each step,
    Claude moves your editor's cursor to the end of the tactic it's explaining
-   (when it runs in VS Code's terminal), so the Infoview shows the same goals.
+   (when it runs in VS Code), so the Infoview shows the same goals.
 
 **What's clickable.** Locations that Claude writes, such as
-`MiniLang/Preservation.lean:144`, are links in VS Code's terminal:
-<kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on a Mac) opens the file at that
-line, for example to go back to an earlier step. Claude moves your cursor
-without asking; tell it if you'd rather it didn't. The Infoview it mentions is
-the panel beside the editor.
+`MiniLang/Preservation.lean:144`, are links: click one in the Claude Code
+panel, or <kbd>Ctrl</kbd>+click it (<kbd>Cmd</kbd>+click on a Mac) in the
+terminal, to open the file at that line, for example to go back to an earlier
+step. Claude moves your cursor without asking; tell it if you'd rather it
+didn't. The Infoview it mentions is the panel beside the editor.
 
 Outside the devcontainer, you need Claude Code and the `minilang-lean` image
 from step 1 (or Lean itself); run `claude` in the repository's folder.
