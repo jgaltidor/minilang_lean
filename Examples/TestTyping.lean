@@ -15,11 +15,23 @@ open MiniLang
 /-- `%solve D1 : of (estr (a , b , c , a , eps)) string.` -/
 theorem D1 : HasType [] (.estr [.a, .b, .c, .a]) .str := .str
 
-/-- `%solve D2 : of (add (enat (s z)) (enat z)) num.` -/
+/-- `%solve D2 : of (add (enat (s z)) (enat z)) num.`
+
+How to read a tactic proof: it works backward, from the goal (what is left to
+prove, after `⊢` in the Infoview) toward what may be assumed. Each tactic
+proves the goal or replaces it with simpler goals, and the proof is done when
+no goals are left. The comments below give the goal at each point. To watch
+the goals change, move the cursor through the proof (see
+`docs/stepping-through-proofs.md`). -/
 theorem D2 : HasType [] (.add (.enat 1) (.enat 0)) .num := by
+  -- Goal: HasType [] (.add (.enat 1) (.enat 0)) .num
   apply HasType.add
-  · exact HasType.nat
-  · exact HasType.nat
+  -- `apply HasType.add` matched the conclusion of rule `HasType.add` (T.4)
+  -- against the goal and left one goal per premise of the rule:
+  --   HasType [] (.enat 1) .num
+  --   HasType [] (.enat 0) .num
+  · exact HasType.nat  -- T.1, which has no premises: this goal is done
+  · exact HasType.nat  -- likewise; no goals are left
 
 #print D2
 -- theorem MiniLang.Examples.D2 : HasType [] (Exp.add (Exp.enat 1) (Exp.enat 0)) Typ.num :=

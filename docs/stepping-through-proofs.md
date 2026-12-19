@@ -36,14 +36,19 @@ the Infoview has two parts:
 Each tactic either proves the goal outright or replaces it with goals that
 are easier to prove, and the proof is complete when no goals are left.
 `apply` shows this most clearly. Here is the proof of `D2` in
-[`Examples/TestTyping.lean`](../Examples/TestTyping.lean), with the goal
-before each tactic in a comment:
+[`Examples/TestTyping.lean`](../Examples/TestTyping.lean), whose comments give
+the goal at each point:
 
 ```lean
 theorem D2 : HasType [] (.add (.enat 1) (.enat 0)) .num := by
-  apply HasType.add      -- ⊢ HasType [] ((Exp.enat 1).add (Exp.enat 0)) Typ.num
-  · exact HasType.nat    -- ⊢ HasType [] (Exp.enat 1) Typ.num
-  · exact HasType.nat    -- ⊢ HasType [] (Exp.enat 0) Typ.num
+  -- Goal: HasType [] (.add (.enat 1) (.enat 0)) .num
+  apply HasType.add
+  -- `apply HasType.add` matched the conclusion of rule `HasType.add` (T.4)
+  -- against the goal and left one goal per premise of the rule:
+  --   HasType [] (.enat 1) .num
+  --   HasType [] (.enat 0) .num
+  · exact HasType.nat  -- T.1, which has no premises: this goal is done
+  · exact HasType.nat  -- likewise; no goals are left
 ```
 
 `apply HasType.add` matches the conclusion of the typing rule `HasType.add`

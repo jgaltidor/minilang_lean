@@ -33,12 +33,24 @@ inductive Clen : List Chr → Nat → Prop where
   | cons {ch s n} : Clen s n → Clen (ch :: s) (n + 1)
 
 /-- Compare with `cadd-total` in `evaluation.elf`: the Twelf lemma is a
-relation whose clauses are the two cases of this induction. -/
+relation whose clauses are the two cases of this induction.
+
+This is the first tactic proof in these files. Like every proof here, it works
+backward from the goal; if tactic proofs are new to you, read `D2` in
+`Examples/TestTyping.lean` first. The comments give the goal at each point. -/
 theorem cadd_total (n1 n2 : Nat) : ∃ n3, Cadd n1 n2 n3 := by
+  -- Goal: ∃ n3, Cadd n1 n2 n3
   induction n1 with
-  | zero => exact ⟨n2, .z⟩
+  | zero =>
+    -- Goal: ∃ n3, Cadd 0 n2 n3. Pick n3 = n2: rule `Cadd.z` proves
+    -- Cadd 0 n2 n2.
+    exact ⟨n2, .z⟩
   | succ n1 ih =>
+    -- Goal: ∃ n3, Cadd (n1 + 1) n2 n3. The induction hypothesis
+    -- ih : ∃ n3, Cadd n1 n2 n3 may be assumed; `obtain` names its witness n3
+    -- and its proof h.
     obtain ⟨n3, h⟩ := ih
+    -- Pick n3 + 1: rule `Cadd.s` turns h into Cadd (n1 + 1) n2 (n3 + 1).
     exact ⟨n3 + 1, .s h⟩
 
 theorem ccat_total (s1 s2 : List Chr) : ∃ s3, Ccat s1 s2 s3 := by
