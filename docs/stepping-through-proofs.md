@@ -22,6 +22,41 @@ the Infoview shows its goals.
 `tools/proof-states.sh MiniLang/Preservation.lean preservation` prints the
 goals before and after each tactic of a proof at once, in a terminal.
 
+## How a tactic proof works
+
+A tactic proof works **backward**, from what you want to prove toward what
+you can assume; this is also called goal-directed reasoning. Each goal in
+the Infoview has two parts:
+
+* the **goal**, after `⊢`: what is left to prove;
+* the **hypotheses**, above it: what you may assume, because the statement
+  assumes it (for `preservation`, that `e` has type `T` and that `e` steps
+  to `e'`) or because an earlier step established it.
+
+Each tactic either proves the goal outright or replaces it with goals that
+are easier to prove, and the proof is complete when no goals are left.
+`apply` shows this most clearly. Here is the proof of `D2` in
+[`Examples/TestTyping.lean`](../Examples/TestTyping.lean), with the goal
+before each tactic in a comment:
+
+```lean
+theorem D2 : HasType [] (.add (.enat 1) (.enat 0)) .num := by
+  apply HasType.add      -- ⊢ HasType [] ((Exp.enat 1).add (Exp.enat 0)) Typ.num
+  · exact HasType.nat    -- ⊢ HasType [] (Exp.enat 1) Typ.num
+  · exact HasType.nat    -- ⊢ HasType [] (Exp.enat 0) Typ.num
+```
+
+`apply HasType.add` matches the conclusion of the typing rule `HasType.add`
+(T.4) against the goal and replaces the goal with the rule's premises: that
+each operand has type `num`. Each `exact HasType.nat` (T.1) proves one of
+them outright; that rule has no premises, so no goals are left. Together,
+these tactics build the same derivation tree as on paper, but from the
+bottom up: from the conclusion toward the axioms at the leaves.
+
+Other tactics fit the same picture: `intro` turns an assumption in the goal
+(`A → B`) into a hypothesis and leaves `B` to prove; `induction` and `cases`
+split the goal into one goal per case, each with the hypotheses of its case.
+
 ## In VS Code, in the devcontainer
 
 The devcontainer installs the

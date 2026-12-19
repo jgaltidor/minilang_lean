@@ -69,7 +69,20 @@ last. Without `THEOREM` it covers every proof in the file.
    statement in words: what it claims, what each hypothesis is, and the
    proof's plan (for example, "induction on the typing derivation, one case
    per rule").
-3. Set up the editor so they can see each state themselves (section 3 says
+3. Before the first tactic (once per session, and shorter if they already
+   know it), explain the strategy that every step builds on: a tactic proof
+   works **backward**, from the goal toward what may be assumed (goal-directed
+   reasoning). The goal (after `⊢`) is what's left to prove; the hypotheses
+   above it are what may be assumed, given by the statement or established
+   by earlier steps. Each tactic proves the goal or replaces it with simpler
+   goals, and the proof is done when none are left. `apply rule` is the clearest
+   case: it matches the rule's conclusion against the goal, and the rule's
+   premises become the new goals, so the proof builds the paper's derivation
+   tree from its conclusion up. At each step after that, say how it fits:
+   which goal it works on and what it leaves. The "How a tactic proof works"
+   section of `docs/stepping-through-proofs.md` explains this with `D2`;
+   point to it.
+4. Set up the editor so they can see each state themselves (section 3 says
    how to use it at each step). Find out whether you can move their editor:
    `command -v code` succeeds when you run in VS Code's terminal (in the
    devcontainer, `code` is VS Code's remote CLI, and
