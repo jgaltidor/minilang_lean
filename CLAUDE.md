@@ -4,11 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Lean 4 encoding of *MiniLang*, a small language of numbers and strings, with machine-checked proofs of type safety (preservation and progress). It is a companion to twelf_tutorial (github.com/jgaltidor/twelf_tutorial; locally `~/Documents/mywork/repos/twelf_tutorial`), meant for learning Lean by comparing each file with its Twelf counterpart. A sibling repo, minilang_rocq (locally `~/Documents/mywork/repos/minilang_rocq`), does the same in Rocq. Keep the three encodings parallel: same rules, same proof structure, same examples, unless a difference is the point (and then a comment says so). The language is defined in the paper (github.com/jgaltidor/typetheory_paper, rules T.1–T.6 and D.1–D.8); `len` is an extra operation from the Twelf encoding.
+A Lean 4 encoding of *MiniLang*, a small language of numbers and strings, with machine-checked proofs of type safety (preservation and progress). It is a companion to twelf_tutorial, meant for learning Lean by comparing each file with its Twelf counterpart. The language is defined in the paper (rules T.1–T.6 and D.1–D.8); `len` is an extra operation from the Twelf encoding.
+
+## Related repositories
+
+This repo is self-contained: everything needed to build, check, and change it is here. Look at the other repos only for the purposes below, and read them from their local clones (all under `~/Documents/mywork/repos/`):
+
+- **twelf_tutorial** (github.com/jgaltidor/twelf_tutorial): the Twelf encoding this one follows. Each file's comments name its Twelf counterpart (`syntax.elf`, `preservation.elf`, ...); read it when writing or checking those comparisons.
+- **typetheory_paper** (github.com/jgaltidor/typetheory_paper): the paper that defines MiniLang. Rules T.1–T.6 are in `figures/type_rules.tex`, D.1–D.8 in `figures/eval_rules.tex`.
+- **minilang_rocq** (github.com/jgaltidor/minilang_rocq): the same encoding in Rocq.
+
+The three encodings are kept parallel: same rules, same proof structure, same examples, unless a difference is the point (and then a comment says so). Work on this repo alone; if a change here alters MiniLang itself (its rules, the proof structure, the examples or the exercise), don't edit the other repos, but tell the user which of them need a matching change.
 
 ## Checking the proofs
 
-`./check.sh` runs `lake build` (default targets: the `MiniLang`, `Examples` and `Exercises` libraries) and then `#print axioms` on every `theorem` in `MiniLang/`, `Examples/` and the exercise solution, failing if any depends on `sorryAx` or on an axiom other than `propext`, `Quot.sound`, `Classical.choice`. Currently none uses any axiom at all; keep it that way in the core files where practical (`simp`/`simpa` tend to pull in `propext`, which is why the proofs use `rw [ite_eq_left h]` etc.). The exercise starter is built but deliberately uses `sorry`. Lean isn't installed on the host; use the pinned image:
+`./check.sh` runs `lake build` (default targets: the `MiniLang`, `Examples` and `Exercises` libraries) and then `#print axioms` on every `theorem` in `MiniLang/`, `Examples/` and the exercise solution, failing if any depends on `sorryAx` or on an axiom other than `propext`, `Quot.sound`, `Classical.choice`. Currently none uses any axiom at all; keep it that way in the core files where practical (`simp`/`simpa` tend to pull in `propext`, which is why the proofs use `rw [ite_eq_left h]` etc.). The exercise starter is built but deliberately uses `sorry`. Lean isn't installed on the host; there, use the pinned image (inside the devcontainer, `lake` is on the `PATH`, so run `./check.sh` directly):
 
 ```sh
 docker build -t minilang-lean .
