@@ -177,8 +177,9 @@ Claude Code and Lean:
    already know, or name a proof: `/walkthrough preservation`,
    `/walkthrough D2`. You can also just ask, say, "walk me through the proof
    of progress".
-3. Say "next" to go on, or ask about anything along the way. Follow along in
-   the editor (step 3) to see the same goals in the Infoview.
+3. Say "next" to go on, or ask about anything along the way. At each step,
+   Claude moves your editor's cursor to the end of the tactic it's explaining
+   (when it runs in VS Code's terminal), so the Infoview shows the same goals.
 
 Outside the devcontainer, you need Claude Code and the `minilang-lean` image
 from step 1 (or Lean itself); run `claude` in the repository's folder.

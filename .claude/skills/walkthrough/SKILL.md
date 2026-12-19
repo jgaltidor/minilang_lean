@@ -2,7 +2,7 @@
 name: walkthrough
 description: Guide a learner step by step through a MiniLang proof in this repository (preservation, progress, substitution, weakening, an example, ...), showing the real Lean goals before and after each tactic and explaining what the tactic did and why. Use when the user asks to be walked or guided through a proof, to have a proof, tactic or goal explained, or to learn Lean with this repository.
 argument-hint: "[theorem or file, e.g. preservation]"
-allowed-tools: Bash(tools/proof-states.sh:*), Bash(./tools/proof-states.sh:*), Read, Grep, Glob
+allowed-tools: Bash(tools/proof-states.sh:*), Bash(./tools/proof-states.sh:*), Bash(code -g:*), Bash(command -v code), Read, Grep, Glob
 ---
 
 # Walk a learner through a MiniLang proof
@@ -28,7 +28,9 @@ tactic, in source order, it prints a header like
 `=== MiniLang/Preservation.lean:144  generalize hG : ([] : Ctx) = G at ht ⊢`,
 the goals before it, and, for a tactic with no tactics inside it, the goals
 after it. These are what the Lean Infoview shows with the cursor at the start
-and at the end of the tactic. For a tactic that contains others
+and just after the end of the tactic; each `--- before` and `--- after` line
+gives that cursor position as `LINE:COLUMN` (1-based, as `code -g` takes
+it). For a tactic that contains others
 (`induction ... with`, `cases ... with`, `by`), only the goals before it are
 printed; the tactics inside each case follow, and the "before" of a case's
 first tactic shows that case's goal. If the file has errors, they are printed
@@ -67,9 +69,28 @@ last. Without `THEOREM` it covers every proof in the file.
    statement in words: what it claims, what each hypothesis is, and the
    proof's plan (for example, "induction on the typing derivation, one case
    per rule").
-3. Suggest they follow along in VS Code if they have it open: put the cursor
-   at the end of the line in each header to see the same goals in the
-   Infoview (see `docs/stepping-through-proofs.md`).
+3. Set up the editor so they can see each state themselves (section 3 says
+   how to use it at each step). Find out whether you can move their editor:
+   `command -v code` succeeds when you run in VS Code's terminal (in the
+   devcontainer, `code` is VS Code's remote CLI, and
+   `code -g FILE:LINE:COLUMN` opens FILE in their window with the cursor
+   there). Then open the file for them (`code -g FILE:LINE` at the
+   statement), or, without `code`, tell them which file to open. Explain,
+   briefly, as one short orientation:
+   * **The Infoview.** The Lean Infoview, beside the editor, shows the goals
+     at the cursor under **Tactic state**: each goal's case name, its
+     hypotheses, and the goal after `⊢`. Lean checks the file as they type,
+     so there are no buttons to press: moving the cursor is stepping. With
+     the cursor at the start of a tactic they see the goals before it; just
+     after its end, the goals after it, with the changed parts highlighted.
+     If the Infoview isn't open, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>
+     (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> on a Mac) opens it.
+   * Its **pin** button keeps a state on screen while they move elsewhere,
+     to compare two points; **All Messages** lists errors and `#eval`
+     output.
+
+   `docs/stepping-through-proofs.md` has the details and an annotated
+   picture of the Infoview; point to it rather than repeating it.
 
 ## 3. Each step
 
@@ -78,6 +99,17 @@ don't step" cases, into one step):
 
 * show the tactic and the goals **before** and **after**, or just what
   changed if the goals are long;
+* show them that state in the editor. If you can, move their cursor with
+  `code -g FILE:LINE:COLUMN` to the `after` position from the script's
+  output (just after the tactic), so the Infoview shows the goals after it
+  at once, and point at what to look at: the new hypothesis, the changed
+  goal, the case names. To show the "before" too, give them the `before`
+  position or move the cursor there first. For a tactic with cases inside
+  (`cases ... with`), jump to the start of each case's first tactic instead.
+  Without `code`, give the line and say where on it to click (for example
+  "just after `cases hs` on line 146"); <kbd>Ctrl</kbd>+<kbd>G</kbd> goes to
+  a line. Don't move their cursor while they may be typing or after they've
+  asked you not to;
 * say what the tactic does in general, in a sentence, then what it did here:
   which hypotheses it added, removed or rewrote, how many goals it made or
   closed, and where new names came from (for `induction`/`cases` with `|`

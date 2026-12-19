@@ -84,10 +84,14 @@ unsafe def main (args : List String) : IO UInt32 := do
     return 1
   for st in steps do
     let pos := fileMap.toPosition st.start
+    let stop := fileMap.toPosition st.stop
     IO.println s!"=== {file}:{pos.line}  {st.text}"
-    IO.println s!"--- before:\n{showGoals st.before}"
+    -- Where to put the cursor (1-based columns, as `code -g` takes them) for
+    -- the Infoview to show these goals: at the tactic's start, and just
+    -- after its end.
+    IO.println s!"--- before (cursor at {pos.line}:{pos.column + 1}):\n{showGoals st.before}"
     if st.leaf then
-      IO.println s!"--- after:\n{showGoals st.after}"
+      IO.println s!"--- after (cursor at {stop.line}:{stop.column + 1}):\n{showGoals st.after}"
     IO.println ""
   let errors := s.commandState.messages.toList.filter (·.severity == .error)
   if errors.isEmpty then return 0

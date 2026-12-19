@@ -16,7 +16,9 @@ There are two ways to do this:
 Either way, [try it on a broken proof](#try-it-on-a-broken-proof) at the end.
 
 To have Claude Code explain each step as you go, type `/walkthrough` in
-`claude` (step 4 of the [Quick start](../README.md#quick-start)).
+`claude` (step 4 of the [Quick start](../README.md#quick-start)). Run in
+VS Code's terminal, Claude moves your cursor to each step it explains, and
+the Infoview shows its goals.
 `tools/proof-states.sh MiniLang/Preservation.lean preservation` prints the
 goals before and after each tactic of a proof at once, in a terminal.
 
