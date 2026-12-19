@@ -96,8 +96,8 @@ last. Without `THEOREM` it covers every proof in the file.
      so there are no buttons to press: moving the cursor is stepping. With
      the cursor at the start of a tactic they see the goals before it; just
      after its end, the goals after it, with the changed parts highlighted.
-     If the Infoview isn't open, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>
-     (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> on a Mac) opens it.
+     If the Infoview isn't open, Ctrl+Shift+Enter
+     (Cmd+Shift+Enter on a Mac) opens it.
    * Its **pin** button keeps a state on screen while they move elsewhere,
      to compare two points; **All Messages** lists errors and `#eval`
      output.
@@ -105,7 +105,7 @@ last. Without `THEOREM` it covers every proof in the file.
      `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
      nothing glued to it, such as `MiniLang/Preservation.lean:144`: VS Code's
      terminal turns it into a link. Tell them once that
-     <kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on a Mac) opens the file
+     Ctrl+click (Cmd+click on a Mac) opens the file
      there, which is how they get back to a step, or follow along if you
      can't move their cursor. Tell them too that you'll move their cursor
      as you go, and stop if they ask.
@@ -128,7 +128,7 @@ don't step" cases, into one step):
   position or move the cursor there first. For a tactic with cases inside
   (`cases ... with`), jump to the start of each case's first tactic instead.
   Without `code`, give the line and say where on it to click (for example
-  "just after `cases hs` on line 146"); <kbd>Ctrl</kbd>+<kbd>G</kbd> goes to
+  "just after `cases hs` on line 146"); Ctrl+G goes to
   a line. Don't move their cursor while they may be typing or after they've
   asked you not to;
 * say what the tactic does in general, in a sentence, then what it did here:
@@ -151,6 +151,10 @@ a few lines and offer the next one on the route, the Quick start's
 broken-proof experiment (on a copy), or an exercise from the README.
 
 ## Things to keep straight
+
+* Your replies are shown in a terminal, which renders Markdown but not HTML.
+  Write keys as plain text (Ctrl+Shift+Enter, Cmd+click), never with `<kbd>`
+  or any other HTML tag, and quote code with backticks.
 
 * `subst` isn't capture-avoiding and is only correct for closed values;
   that's why preservation needs `weakening` and `substitution` (see the
