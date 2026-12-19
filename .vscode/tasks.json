@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lean: check all proofs",
+      "detail": "Run ./check.sh: build every module with Lake, then check that no theorem relies on sorry or a nonstandard axiom",
+      "type": "shell",
+      "command": "./check.sh",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "lean",
+        "source": "lean",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(error|warning): (.+\\.lean):(\\d+):(\\d+): (.*)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A Lean 4 encoding of *MiniLang*, a small language of numbers and strings, with machine-checked proofs of type safety (preservation and progress). It is a companion to twelf_tutorial (github.com/jgaltidor/twelf_tutorial; locally `~/Documents/mywork/repos/twelf_tutorial`), meant for learning Lean by comparing each file with its Twelf counterpart. A sibling repo, minilang_rocq (locally `~/Documents/mywork/repos/minilang_rocq`), does the same in Rocq. Keep the three encodings parallel: same rules, same proof structure, same examples, unless a difference is the point (and then a comment says so). The language is defined in the paper (github.com/jgaltidor/typetheory_paper, rules T.1–T.6 and D.1–D.8); `len` is an extra operation from the Twelf encoding.
+
+## Checking the proofs
+
+`./check.sh` runs `lake build` (default targets: the `MiniLang`, `Examples` and `Exercises` libraries) and then `#print axioms` on every `theorem` in `MiniLang/`, `Examples/` and the exercise solution, failing if any depends on `sorryAx` or on an axiom other than `propext`, `Quot.sound`, `Classical.choice`. Currently none uses any axiom at all; keep it that way in the core files where practical (`simp`/`simpa` tend to pull in `propext`, which is why the proofs use `rw [ite_eq_left h]` etc.). The exercise starter is built but deliberately uses `sorry`. Lean isn't installed on the host; use the pinned image:
+
+```sh
+docker build -t minilang-lean .
+docker run --rm -v "$PWD":/workdir minilang-lean   # runs ./check.sh
+```
+
+The image is a digest-pinned Ubuntu 24.04 plus elan (pinned release) and the toolchain in `lean-toolchain` (currently `v4.37.1`). It is multi-arch (native on Apple Silicon) and runs as root. No Mathlib or other dependencies: keep it that way so builds stay fast. In Lean 4.37, `if_pos`/`if_neg` are deprecated in favour of `ite_eq_left`/`ite_eq_right`. When bumping `lean-toolchain`, rebuild the image and fix any deprecations; the build should have no warnings except the starter's `sorry`.
+
+The README's Quick start quotes `check.sh`'s success line ("25 theorems checked") and the error from deleting the `letV` case of `preservation` (`MiniLang/Preservation.lean:164:4` in the edited file). If a change alters them, regenerate them with the image (on a scratch copy for the broken proof) rather than editing by hand.
+
+## Layout and conventions
+
+- `MiniLang.lean` imports the core modules in dependency order: `Syntax` → `Typing` → `Evaluation` → `Preservation` → `Progress`, all in `namespace MiniLang`. `Examples/*.lean` are in `namespace MiniLang.Examples`; each exercise file has its own namespace (`NumSubtype.Starter`, `NumSubtype.Solution`), since both declare `Typ`, `HasType`, etc. The `Examples` and `Exercises` libraries use `globs`, so every file under them is built without a root file. `check.sh` finds each file's namespace from its first `namespace` line.
+- Variables are names (`String`), not HOAS: Lean rejects `Exp → Exp` arguments. `subst` is not capture-avoiding and is only correct for closed `v`; that's enough because `Step.letV` substitutes only values. Preservation therefore needs `weakening` (via `IncludedIn`) and `substitution`; progress needs canonical forms. Comments explain what Twelf does instead; keep those comparisons accurate when editing.
+- Judgments are `UpperCamelCase` (`HasType`, `Step`, `Value`, `NotStuck`, `Cadd`), and each rule is a constructor, so names mirror Twelf (`of/add` → `HasType.add`, `step/letV` → `Step.letV`, `cadd/z` → `Cadd.z`). Each rule's doc comment gives its paper label. Types are `num`/`str` (the paper's names), numbers `Nat`, strings `List Chr`. The exercise's subtyping relation is `IsSubtype` because `Subtype` is a core Lean name.
+- Proofs mirror the Twelf case structure, with a comment per case naming the Twelf clause or factoring lemma. Prefer explicit, readable tactic scripts over heavy automation: this is teaching material. Note that `induction` on a derivation whose context is `[]` needs `generalize hG : ([] : Ctx) = G at ht`, and Lean then puts `hG` after the other arguments of the induction hypotheses (`ih1 hs1 hG`).
+- `.vscode/tasks.json` defines the default build task "Lean: check all proofs" with a problem matcher for Lake's `error: file:line:col: message` lines.
+- CI (`.github/workflows/check.yml`) builds the image and runs `check.sh` on every push and pull request; Dependabot bumps the SHA-pinned actions monthly.

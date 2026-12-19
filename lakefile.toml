@@ -1,0 +1,16 @@
+name = "minilang"
+defaultTargets = ["MiniLang", "Examples", "Exercises"]
+
+# The core files: syntax, typing, evaluation, preservation, progress.
+[[lean_lib]]
+name = "MiniLang"
+
+# Example derivations and queries (Examples/*.lean).
+[[lean_lib]]
+name = "Examples"
+globs = ["Examples.+"]
+
+# Self-contained exercises (Exercises/**/*.lean); each file is its own module.
+[[lean_lib]]
+name = "Exercises"
+globs = ["Exercises.+"]
