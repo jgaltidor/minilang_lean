@@ -187,7 +187,7 @@ after it, why the step is there, and which paper rule and Twelf clause it
 corresponds to. It's easiest in the devcontainer (step 3), which installs
 Claude Code and Lean:
 
-1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>`</kbd>), run
+1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>), run
    `claude`. The first time, it asks you to log in; the login is kept in a
    Docker volume, so you won't be asked again when the container is rebuilt.
 2. Type `/walkthrough` and Claude asks which proof you'd like and what you
