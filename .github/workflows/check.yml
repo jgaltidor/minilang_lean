@@ -9,7 +9,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # The image's layers (chiefly the Lean toolchain download) are cached in
+      # the GitHub Actions cache; a run rebuilds only when the Dockerfile or
+      # lean-toolchain changes or the cache has been evicted.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
       - name: Build the pinned Lean image
-        run: docker build -t minilang-lean .
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          tags: minilang-lean
+          load: true
+          cache-from: type=gha,scope=check
+          cache-to: type=gha,scope=check,mode=max
       - name: Check all proofs with Lean
         run: docker run --rm -v "$PWD":/workdir minilang-lean
