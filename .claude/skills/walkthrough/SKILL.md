@@ -120,9 +120,10 @@ last. Without `THEOREM` it covers every proof in the file.
    picture of the Infoview; point to it rather than repeating it.
 
    Then, at the first step, make sure they can see the goals before you
-   explain anything: move their cursor to the step (section 3) and wait
-   until they confirm that the Infoview is open and shows the goals you
-   quote. If it isn't, help them first (Ctrl+Shift+Enter, or
+   explain anything: move their cursor to the step (section 3), quote the
+   goals they should see, and end your message there: don't explain the
+   step yet. Explain it in your next reply, once they confirm that the
+   Infoview is open and shows those goals. If it isn't, help them first (Ctrl+Shift+Enter, or
    Cmd+Shift+Enter on a Mac, with the `.lean` file focused; Lean may still
    be processing the file, shown by orange bars beside the code) rather
    than going on.
