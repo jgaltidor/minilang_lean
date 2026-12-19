@@ -88,6 +88,14 @@ last. Without `THEOREM` it covers every proof in the file.
    * Its **pin** button keeps a state on screen while they move elsewhere,
      to compare two points; **All Messages** lists errors and `#eval`
      output.
+   * **Clickable locations.** Write every location as `FILE:LINE` (or
+     `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
+     nothing glued to it, such as `MiniLang/Preservation.lean:144`: VS Code's
+     terminal turns it into a link. Tell them once that
+     <kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on a Mac) opens the file
+     there, which is how they get back to a step, or follow along if you
+     can't move their cursor. Tell them too that you'll move their cursor
+     as you go, and stop if they ask.
 
    `docs/stepping-through-proofs.md` has the details and an annotated
    picture of the Infoview; point to it rather than repeating it.
