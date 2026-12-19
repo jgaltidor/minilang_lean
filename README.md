@@ -95,7 +95,8 @@ More things to try with the MiniLang files:
 Quick start
 -----------
 All you need is [Docker](https://docs.docker.com/get-docker/).
-(To work in VS Code instead, see step 3.)
+(To work in VS Code instead, see step 3; to have Claude guide you through a
+proof, step 4.)
 
 **1. Check every proof.**
 
@@ -138,6 +139,8 @@ lean-check: FAILED
 ```
 
 Run `git checkout MiniLang/Preservation.lean` to restore the file.
+[Stepping through the proofs](docs/stepping-through-proofs.md#try-it-on-a-broken-proof)
+shows how to see the goal the deleted case had to prove.
 
 **3. Use VS Code (optional).** With the
 [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
@@ -152,8 +155,39 @@ The first time, this builds the image, which takes a few minutes.
 2. Open [`MiniLang/Preservation.lean`](MiniLang/Preservation.lean). The Lean
    extension checks the file as you type. Put the cursor on a line of a proof,
    and the **Lean Infoview** panel shows the hypotheses and the goal at that
-   point. (If the Infoview isn't open, run **Lean 4: Infoview: Toggle
-   Infoview** from the Command Palette.)
+   point: at the end of a tactic, the goals after it; at the start of a
+   line, the goals before it. (If the Infoview isn't open, press
+   <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>.)
+   [Stepping through the proofs](docs/stepping-through-proofs.md) explains
+   the Infoview, with pictures, and how to do this outside the devcontainer
+   (VS Code, Emacs or Neovim).
+
+**4. Let Claude walk you through a proof (optional).** The repository
+includes a [Claude Code](https://claude.com/claude-code) skill,
+[`/walkthrough`](.claude/skills/walkthrough/SKILL.md), in which Claude guides
+you through a proof one step at a time: the tactic, the goals before and
+after it, why the step is there, and which paper rule and Twelf clause it
+corresponds to. It's easiest in the devcontainer (step 3), which installs
+Claude Code and Lean:
+
+1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>`</kbd>), run
+   `claude`. The first time, it asks you to log in; the login is kept in a
+   Docker volume, so you won't be asked again when the container is rebuilt.
+2. Type `/walkthrough` and Claude asks which proof you'd like and what you
+   already know, or name a proof: `/walkthrough preservation`,
+   `/walkthrough D2`. You can also just ask, say, "walk me through the proof
+   of progress".
+3. Say "next" to go on, or ask about anything along the way. Follow along in
+   the editor (step 3) to see the same goals in the Infoview.
+
+Outside the devcontainer, you need Claude Code and the `minilang-lean` image
+from step 1 (or Lean itself); run `claude` in the repository's folder.
+
+Claude gets the goals from Lean with
+[`tools/proof-states.sh`](tools/proof-states.sh), never from memory. You can
+run it yourself: `tools/proof-states.sh MiniLang/Preservation.lean preservation`
+prints the goals before and after each tactic of that proof. It uses `lake`
+if it's installed and the `minilang-lean` image if not.
 
 **Next steps:** read the Lean files in order alongside their Twelf
 counterparts and the [paper][paper_pdf], then try the
@@ -166,7 +200,8 @@ Ubuntu image with a pinned release of [elan][elan] (Lean's toolchain manager),
 which installs the Lean version named in [`lean-toolchain`](lean-toolchain).
 The project uses no libraries beyond Lean's own, so it builds in seconds.
 GitHub Actions runs `check.sh` in that image on every push and pull request
-([`.github/workflows/check.yml`](.github/workflows/check.yml)).
+([`.github/workflows/check.yml`](.github/workflows/check.yml)), and checks
+that `tools/proof-states.sh` still prints proof states.
 The [`.devcontainer/`](.devcontainer) folder opens the same image in VS Code
 with the [Lean 4](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4)
 extension. The image installs `tzdata`, since the Lean language server

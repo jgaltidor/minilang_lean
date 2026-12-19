@@ -13,3 +13,10 @@ jobs:
         run: docker build -t minilang-lean .
       - name: Check all proofs with Lean
         run: docker run --rm -v "$PWD":/workdir minilang-lean
+      # tools/proof-states.sh feeds the /walkthrough Claude Code skill; make
+      # sure it still prints a proof's goals with this Lean.
+      - name: Print the proof states of preservation
+        run: |
+          docker run --rm -v "$PWD":/workdir minilang-lean \
+            tools/proof-states.sh MiniLang/Preservation.lean preservation > states.txt
+          grep -q 'HasType \[\] (subst x✝ e1✝ e2✝) T2✝' states.txt
